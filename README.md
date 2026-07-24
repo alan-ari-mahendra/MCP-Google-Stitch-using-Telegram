@@ -1,5 +1,6 @@
-
 # MCP Google Stitch Agent via Telegram (n8n Workflow)
+
+![Workflow Diagram](./assets/workflow-assets.png)
 
 An intelligent, AI-powered automation workflow built with **n8n** that connects **Telegram** to **Google Stitch** using the **Model Context Protocol (MCP)**. This agent allows users to trigger design generation, UI/screen prototyping, and project management capabilities in Google Stitch directly from Telegram messages using simple commands.
 
