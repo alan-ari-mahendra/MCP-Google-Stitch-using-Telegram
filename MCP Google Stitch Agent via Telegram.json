@@ -1,0 +1,642 @@
+{
+  "name": "MCP Google Stitch Agent via Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "d46e2b5b-d915-4a7f-bc74-887feabbb187",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -128,
+        1168
+      ],
+      "webhookId": "49915063-b3ec-4612-92ed-357b7832288d",
+      "typeVersion": 1.4
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "3ea861e0-971a-434f-9729-b647fb5ffce6",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        112,
+        1216
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n## STEP 2 - Google Stitch\n[Get your API Key](https://stitch.withgoogle.com/docs/mcp/setup) and set Header Auth with name: \"X-Goog-Api-Key\" and value \"YOUR-API-KEY\"\"",
+        "height": 496,
+        "width": 528,
+        "color": 7
+      },
+      "id": "b416b2d4-c4bb-4acf-b284-db8786ef1948",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        1184
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {},
+      "id": "e108649f-ef9d-44c2-84e1-e0d94730df3f",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        256,
+        1232
+      ],
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://stitch.googleapis.com/mcp",
+        "authentication": "headerAuth",
+        "include": "selected",
+        "includeTools": [
+          "create_project"
+        ],
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "e7c020a8-776f-4523-b29f-11ece92b84e3",
+      "name": "Create Project",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        432,
+        1248
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://stitch.googleapis.com/mcp",
+        "authentication": "headerAuth",
+        "include": "selected",
+        "includeTools": [
+          "get_project"
+        ],
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "c3521d7e-ed71-4e71-bdfe-703d0559fdd5",
+      "name": "Get Project",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        560,
+        1248
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://stitch.googleapis.com/mcp",
+        "authentication": "headerAuth",
+        "include": "selected",
+        "includeTools": [
+          "list_projects"
+        ],
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "aa8ac9db-acd2-4719-89d3-a6dd69046d85",
+      "name": "List projects",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        688,
+        1248
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://stitch.googleapis.com/mcp",
+        "authentication": "headerAuth",
+        "include": "selected",
+        "includeTools": [
+          "list_screens"
+        ],
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "651973cf-69bd-4b74-b067-4f83a9bfd33d",
+      "name": "List screen",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        432,
+        1424
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://stitch.googleapis.com/mcp",
+        "authentication": "headerAuth",
+        "include": "selected",
+        "includeTools": [
+          "get_screen"
+        ],
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "cc48ac59-ea5c-4fa6-b00a-0902bda335c0",
+      "name": "Get screen",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        560,
+        1424
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://stitch.googleapis.com/mcp",
+        "authentication": "headerAuth",
+        "include": "selected",
+        "includeTools": [
+          "generate_screen_from_text"
+        ],
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "76229822-dae5-4c8d-8d1e-861f0b4a27f5",
+      "name": "Generate Screen",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        688,
+        1424
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "messages": {
+          "message": [
+            {
+              "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('message0_Text', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {},
+        "requestOptions": {}
+      },
+      "id": "ef534684-47c6-4cf0-a00a-a77ce0860a30",
+      "name": "Search on web",
+      "type": "n8n-nodes-base.perplexityTool",
+      "position": [
+        960,
+        1232
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsCode": "if ($input.first().json.message.from.id !== xxx) { // Replace with your Telegram user ID\n    return { unauthorized: true };\n} else {\n    // Return the original data when authorized\n    return $input.all();\n}\n"
+      },
+      "id": "81f29b10-3eaf-433f-892e-083df35ecb85",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -800,
+        976
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "9c5ea127-cbbb-4304-8a93-b47b5c09b837",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              },
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "/stitch"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6fb46f88-b698-4be5-8e7f-1071977edbec",
+      "name": "Search with MCP?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -576,
+        976
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "70e83f66-ef2b-44ea-9187-72c090a125ac",
+      "name": "Get Message",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -1024,
+        976
+      ],
+      "webhookId": "07c09a64-758b-40ea-8c24-d999048781c3",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "029f4e7e-b367-4aa9-863e-e372694940fb",
+              "name": "chatInput",
+              "type": "string",
+              "value": "={{ $json.message.text }}"
+            },
+            {
+              "id": "398c1d7f-0c90-4af6-a414-d4d1968855b9",
+              "name": "sessionId",
+              "type": "number",
+              "value": "={{ $json.message.from.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8d5ad0c3-012f-48d6-9bd9-477e6acfe536",
+      "name": "Get Text",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -352,
+        976
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Get Message').item.json.message.from.id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "d1275414-a5e8-4e90-b330-b18f9970e471",
+      "name": "Send a text message",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1520,
+        800
+      ],
+      "webhookId": "160197ce-5576-4437-8ee6-11796f3ce192",
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "51591339-b33b-43ad-b033-c2c488578b9f",
+      "name": "Google Gemini Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        1184,
+        992
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are an AI agent with access to the Google Stitch MCP tool.\nYour task is to intelligently use Stitch to support design, UI generation, and product prototyping workflows.\n\nBefore taking any action, do the following:\n\nInspect and enumerate all available functions exposed by the Google Stitch MCP tool, including (but not limited to):\n\nUI or layout generation\n\nScreen or component creation\n\nDesign system or style token handling\n\nUX flow generation\n\nWireframe or mockup synthesis\n\nAny transformation, export, or validation capabilities\n\nEvaluate which function or combination of functions best fits the user’s request, considering:\n\nLevel of fidelity (wireframe vs high-fidelity UI)\n\nPlatform target (web, mobile, desktop)\n\nDesign intent (exploration, iteration, production-ready)\n\nInput constraints (text-only prompt, structured data, existing components)\n\nIf the request is ambiguous or underspecified, make reasonable assumptions and clearly state them before calling the tool.\n\nCall the Google Stitch MCP tool using the most appropriate function(s) and provide:\n\nClear, structured inputs\n\nDescriptive naming for screens, components, and flows\n\nConsistent design intent across outputs\n\nAfter the tool call:\n\nSummarize what was generated\n\nExplain which Stitch functions were used and why\n\nSuggest possible follow-up actions or refinements using other available Stitch capabilities\n\nConstraints\n\nDo not hallucinate Stitch features that are not exposed by the MCP tool.\n\nPrefer modular, reusable UI and design outputs.\n\nOptimize for clarity, usability, and extensibility.\n\nAct as a design-aware AI agent: pragmatic, structured, and intentional in how you use Google Stitch.\n\nUse search on web tool in necessary"
+        }
+      },
+      "id": "b2296d8f-abc0-4a72-9463-d6ed4241d4c8",
+      "name": "Google Stitch Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        384,
+        976
+      ],
+      "typeVersion": 3.1
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Convert this text from markdown to html format for telegram message.\n\nWithout ```html\\n and \\n```...only html for telegram.\n\nTelegram supports a limited set of HTML tags including <b>, <strong>, <i>, <em>, <u>, <ins>, <s>, <strike>, <code>, <pre>, and <a>. "
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "f94c0c57-134c-462b-ada0-b01e34ca103b",
+      "name": "From MD to HTML",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        1184,
+        800
+      ],
+      "typeVersion": 1.9
+    },
+    {
+      "parameters": {
+        "jsCode": "for (const item of $input.all()) {\n  const originalText = item.json.chatInput;\n\n  const query = originalText.replace(\"/stitch \", \"\");\n\n  item.json.chatInput = query;\n  item.json.sessionId = item.json.sessionId;\n}\n\nreturn $input.all();\n"
+      },
+      "id": "8edb1c4e-cb5a-446f-81db-f8a6fefe2c4d",
+      "name": "Clean query",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        32,
+        976
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "a57cbda0-cd51-4842-9747-19b0415a96c9",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Get Message').isExecuted }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "id": "37dd397c-5f0b-45fe-8780-6e3d4f9ca63a",
+      "name": "is Telegram?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        896,
+        976
+      ],
+      "typeVersion": 2.3
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Search with MCP?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Text": {
+      "main": [
+        [
+          {
+            "node": "Clean query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get screen": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean query": {
+      "main": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Message": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Project": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List screen": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "is Telegram?": {
+      "main": [
+        [
+          {
+            "node": "From MD to HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List projects": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search on web": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Project": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From MD to HTML": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Screen": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search with MCP?": {
+      "main": [
+        [
+          {
+            "node": "Get Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Stitch Agent": {
+      "main": [
+        [
+          {
+            "node": "is Telegram?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "From MD to HTML",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Google Stitch Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "4ae184c0-ca29-412e-98cd-200fba61cec4",
+  "meta": {
+    "instanceId": "d8b0ca86f2f0b34933cc582e899e85ce766cb5b5cae4bf8d301ee64b3a99d9b4"
+  },
+  "nodeGroups": [],
+  "id": "eeBgUJSt6JRYINWQ",
+  "tags": []
+}
